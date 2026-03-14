@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+</head>
+<body>
+  <h2>Icon Generator</h2>
+  <p>Open browser console and run the script below to download icons</p>
+  <canvas id="canvas"></canvas>
+  
+  <script>
+    // Generate simple icons for the extension
+    function generateIcon(size) {
+      const canvas = document.getElementById('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      // Background
+      ctx.fillStyle = '#4CAF50';
+      ctx.fillRect(0, 0, size, size);
+      
+      // Draw sync arrows
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = size / 16;
+      ctx.lineCap = 'round';
+      
+      // Top arrow (clockwise)
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/3, -Math.PI/2, Math.PI/2, false);
+      ctx.stroke();
+      
+      // Arrow head
+      ctx.beginPath();
+      ctx.moveTo(size/2 + size/3, size/2);
+      ctx.lineTo(size/2 + size/4, size/2 - size/8);
+      ctx.lineTo(size/2 + size/4, size/2 + size/8);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      
+      // Bottom arrow (counter-clockwise)
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/3, Math.PI/2, -Math.PI/2, false);
+      ctx.stroke();
+      
+      // Arrow head
+      ctx.beginPath();
+      ctx.moveTo(size/2 - size/3, size/2);
+      ctx.lineTo(size/2 - size/4, size/2 + size/8);
+      ctx.lineTo(size/2 - size/4, size/2 - size/8);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Download
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon${size}.png`;
+        a.click();
+      });
+    }
+    
+    // Generate all sizes
+    console.log('Generating icons...');
+    setTimeout(() => generateIcon(16), 100);
+    setTimeout(() => generateIcon(48), 200);
+    setTimeout(() => generateIcon(128), 300);
+    console.log('Icons will download automatically');
+  </script>
+</body>
+</html>
